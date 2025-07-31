@@ -9,4 +9,5 @@ router.register(r'reviews', ReviewViewSet, basename='review')
 
 urlpatterns = [
     path(r'', include(router.urls)),
+    path('api-auth/', include('rest_framework.urls')), # For browsable API login/logout
 ]
