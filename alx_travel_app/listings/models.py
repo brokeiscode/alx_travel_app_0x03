@@ -73,3 +73,31 @@ class Review(models.Model):
 
     def __str__(self):
         return f"{self.listing.title} - ({self.rating}/5)"
+
+
+# TextChoice Class
+class PaymentStatus(models.TextChoices):
+    PENDING = 'pending', 'Pending'
+    FAILED = 'failed', 'Failed'
+    COMPLETED = 'completed', 'Completed'
+
+
+class Payment(models.Model):
+    booking = models.OneToOneField(Booking, on_delete=models.CASCADE)
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    currency = models.CharField(max_length=3, default="ETB")
+    status = models.CharField(
+        max_length=20,
+        choices=PaymentStatus.choices,
+        default=PaymentStatus.PENDING
+    )
+    transaction_id = models.CharField(max_length=100, blank=True, null=True)
+    created_at = models.DateField(auto_now_add=True)
+    updated_at = models.DateField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        db_table = 'payments'
+
+    def __str__(self):
+        return f"{self.booking.listing.title}, {self.amount}: {self.status}"

@@ -222,3 +222,10 @@ CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_RESULT_SERIALIZER = 'json'
 CELERY_TIMEZONE = TIME_ZONE
+
+# Chapa API
+CHAPA_URL = env ('CHAPA_URL', default='https://api.chapa.co/v1/transaction/initialize')
+CHAPA_SECRET_KEY = env('CHAPA_SECRET_KEY')
+CHAPA_CURRENCY = env('CHAPA_CURRENCY', default='ETB')
+CHAPA_CALLBACK_URL = env('CHAPA_CALLBACK_URL', default='https://yourdomain.com/api/payments/callback/')
+CHAPA_RETURN_URL = env('CHAPA_RETURN_URL', default='https://yourdomain.com/payment/success/')
